@@ -33,22 +33,40 @@ docker compose up --build
 
 Database migrations run automatically when the server starts. The API runs at http://localhost:3333.
 
+CSV reports go to a local S3-compatible storage, so no Cloudflare account is needed.
+
 ### Running the server without Docker
 
-Requires Node.js 24 or later. PostgreSQL still runs in Docker, on port 5433.
+Requires Node.js 24 or later. PostgreSQL and the local storage still run in Docker.
 
 ```bash
-docker compose up -d postgres
+docker compose up -d postgres storage
 cd server
 cp .env.example .env
 npm install
+```
+
+Fill in the `CLOUDFLARE_*` variables in `.env` with your Cloudflare R2 credentials. `CLOUDFLARE_PUBLIC_URL` is the public address of the bucket. To use the local storage instead:
+
+```bash
+CLOUDFLARE_ACCOUNT_ID="local"
+CLOUDFLARE_ACCESS_KEY_ID="local"
+CLOUDFLARE_SECRET_ACCESS_KEY="local"
+CLOUDFLARE_BUCKET="brevly"
+CLOUDFLARE_PUBLIC_URL="http://localhost:9090/brevly"
+CLOUDFLARE_ENDPOINT="http://localhost:9090"
+```
+
+Then apply the migrations and start the server:
+
+```bash
 npm run db:migrate
 npm run dev
 ```
 
 ### Tests
 
-The tests use a separate `brevly_test` database, created automatically. With PostgreSQL running:
+The tests use a separate `brevly_test` database, created automatically. With PostgreSQL and the local storage running:
 
 ```bash
 cd server
@@ -64,9 +82,10 @@ npm test
 | `GET` | `/links/:shortUrl` | Get the original URL |
 | `PATCH` | `/links/:shortUrl/access` | Increment the access count |
 | `DELETE` | `/links/:shortUrl` | Delete a link |
+| `POST` | `/links/exports` | Generate the CSV report and get its public URL |
 
 `shortUrl` is only the custom part of the address, such as `my-link`. It accepts letters, numbers, hyphens and underscores.
 
 ## Status
 
-Work in progress: the CSV report and the web application are next.
+Work in progress: the web application is next.
