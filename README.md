@@ -73,6 +73,12 @@ cd server
 npm test
 ```
 
+## CSV reports
+
+- **Storage:** Docker Compose always uses the local storage. To serve reports through the Cloudflare CDN, run the server without Docker and set your R2 credentials in `.env`.
+- **Access:** each report has a random, unique name, but anyone with its URL can open it.
+- **Cleanup:** reports are not deleted automatically. On R2, a lifecycle rule for the `exports/` prefix can remove old files.
+
 ## API
 
 | Method | Route | Description |
