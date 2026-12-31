@@ -13,13 +13,14 @@ Brev.ly is a full-stack URL shortener. Create short, memorable links, share them
 ## Tech stack
 
 - **Server:** Node.js, TypeScript, Fastify, Drizzle ORM, PostgreSQL
-- **Web:** React, Vite, TypeScript, Tailwind CSS, React Query
+- **Web:** React, Vite, TypeScript, Tailwind CSS, React Query, React Hook Form, Zod
 - **Infrastructure:** Docker, Cloudflare R2
 
 ## Project structure
 
 - `server/`: REST API, database migrations and Dockerfile
-- `web/`: React single-page application
+- `web/`: React single-page application and Dockerfile
+- `docker-compose.yml`: the whole application, with the database and a local storage
 
 ## Getting started
 
@@ -31,15 +32,18 @@ cd brevly
 docker compose up --build
 ```
 
-Database migrations run automatically when the server starts. The API runs at http://localhost:3333.
+Then open http://localhost:5173. The API runs at http://localhost:3333, and database migrations run automatically when it starts.
 
 CSV reports go to a local S3-compatible storage, so no Cloudflare account is needed.
+
+To stop the containers, run `docker compose down`. Add `-v` to also delete the saved links.
 
 ### Running the server without Docker
 
 Requires Node.js 24 or later. PostgreSQL and the local storage still run in Docker.
 
 ```bash
+docker compose stop server web
 docker compose up -d postgres storage
 cd server
 cp .env.example .env
@@ -64,7 +68,7 @@ npm run db:migrate
 npm run dev
 ```
 
-### Running the web application
+### Running the web application without Docker
 
 ```bash
 cd web
@@ -104,7 +108,3 @@ The web application tests run on their own, with `npm test` inside `web`.
 | `POST` | `/links/exports` | Generate the CSV report and get its public URL |
 
 `shortUrl` is only the custom part of the address, such as `my-link`. It accepts letters, numbers, hyphens and underscores.
-
-## Status
-
-Work in progress: the web application will be added to Docker Compose next.
