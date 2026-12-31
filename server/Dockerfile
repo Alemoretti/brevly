@@ -12,6 +12,7 @@ FROM base AS production
 ENV NODE_ENV=production
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/dist ./dist
+COPY drizzle ./drizzle
 USER node
 EXPOSE 3333
-CMD ["node", "dist/server.js"]
+CMD ["sh", "-c", "node dist/db/migrate.js && exec node dist/server.js"]

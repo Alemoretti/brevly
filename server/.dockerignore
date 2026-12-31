@@ -5,3 +5,5 @@ coverage
 .env.*
 Dockerfile
 .dockerignore
+**/*.test.ts
+src/test-setup.ts

@@ -31,7 +31,7 @@ cd brevly
 docker compose up --build
 ```
 
-The API runs at http://localhost:3333. Check it at http://localhost:3333/health.
+Database migrations run automatically when the server starts. The API runs at http://localhost:3333.
 
 ### Running the server without Docker
 
@@ -42,9 +42,31 @@ docker compose up -d postgres
 cd server
 cp .env.example .env
 npm install
+npm run db:migrate
 npm run dev
 ```
 
+### Tests
+
+The tests use a separate `brevly_test` database, created automatically. With PostgreSQL running:
+
+```bash
+cd server
+npm test
+```
+
+## API
+
+| Method | Route | Description |
+| --- | --- | --- |
+| `POST` | `/links` | Create a link from `originalUrl` and `shortUrl` |
+| `GET` | `/links` | List links, newest first (`cursor` and `pageSize` query params) |
+| `GET` | `/links/:shortUrl` | Get the original URL |
+| `PATCH` | `/links/:shortUrl/access` | Increment the access count |
+| `DELETE` | `/links/:shortUrl` | Delete a link |
+
+`shortUrl` is only the custom part of the address, such as `my-link`. It accepts letters, numbers, hyphens and underscores.
+
 ## Status
 
-Work in progress: the links API and the web application are next.
+Work in progress: the CSV report and the web application are next.
