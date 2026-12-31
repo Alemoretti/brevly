@@ -21,6 +21,30 @@ Brev.ly is a full-stack URL shortener. Create short, memorable links, share them
 - `server/`: REST API, database migrations and Dockerfile
 - `web/`: React single-page application
 
+## Getting started
+
+The only requirement is [Docker](https://docs.docker.com/get-docker/) with Docker Compose.
+
+```bash
+git clone https://github.com/Alemoretti/brevly.git
+cd brevly
+docker compose up --build
+```
+
+The API runs at http://localhost:3333. Check it at http://localhost:3333/health.
+
+### Running the server without Docker
+
+Requires Node.js 24 or later. PostgreSQL still runs in Docker, on port 5433.
+
+```bash
+docker compose up -d postgres
+cd server
+cp .env.example .env
+npm install
+npm run dev
+```
+
 ## Status
 
-Work in progress. Setup instructions will be added with the Docker environment.
+Work in progress: the links API and the web application are next.
