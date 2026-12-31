@@ -101,7 +101,37 @@ The web application tests run on their own, with `npm test` inside `web`.
 
 ## CSV reports
 
-- **Storage:** Docker Compose always uses the local storage. To serve reports through the Cloudflare CDN, run the server without Docker and set your R2 credentials in `.env`.
+With Docker Compose, reports are saved to and downloaded from the **local storage** (`http://localhost:9090`), not from the Cloudflare CDN. This lets you try the export without a Cloudflare account. The upload code is the same for both; only the environment variables change.
+
+### Serving reports from Cloudflare R2
+
+1. In the Cloudflare dashboard, create an R2 bucket and enable its **Public Development URL** (or connect a custom domain).
+2. Create an R2 API token with the **Object Read & Write** permission for that bucket.
+3. With the application running, replace the server container with a local server (requires Node.js 24 or later):
+
+   ```bash
+   docker compose stop server
+   cd server
+   cp .env.example .env
+   npm install
+   ```
+
+4. Fill in `server/.env`, and do not set `CLOUDFLARE_ENDPOINT`:
+
+   ```bash
+   CLOUDFLARE_ACCOUNT_ID="your account ID"
+   CLOUDFLARE_ACCESS_KEY_ID="the token's access key ID"
+   CLOUDFLARE_SECRET_ACCESS_KEY="the token's secret access key"
+   CLOUDFLARE_BUCKET="your bucket name"
+   CLOUDFLARE_PUBLIC_URL="https://pub-xxxx.r2.dev"
+   ```
+
+5. Start the server with `npm run dev`.
+
+Open http://localhost:5173 and select **Baixar CSV**. The file now comes from the `CLOUDFLARE_PUBLIC_URL` address. To go back to the local storage, stop the server and run `docker compose start server`.
+
+### Good to know
+
 - **Access:** each report has a random, unique name, but anyone with its URL can open it.
 - **Cleanup:** reports are not deleted automatically. On R2, a lifecycle rule for the `exports/` prefix can remove old files.
 
