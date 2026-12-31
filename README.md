@@ -64,6 +64,17 @@ npm run db:migrate
 npm run dev
 ```
 
+### Running the web application
+
+```bash
+cd web
+cp .env.example .env
+npm install
+npm run dev
+```
+
+It runs at http://localhost:5173.
+
 ### Tests
 
 The tests use a separate `brevly_test` database, created automatically. With PostgreSQL and the local storage running:
@@ -94,4 +105,4 @@ npm test
 
 ## Status
 
-Work in progress: the web application is next.
+Work in progress: the web application has its theme and base components, and the pages are next.
