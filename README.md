@@ -26,6 +26,15 @@ Brev.ly is a full-stack URL shortener. Create short, memorable links, share them
 
 The only requirement is [Docker](https://docs.docker.com/get-docker/) with Docker Compose.
 
+These ports must be free on your machine:
+
+| Port | Used by |
+| --- | --- |
+| 5173 | Web application |
+| 3333 | API |
+| 5433 | PostgreSQL |
+| 9090 | Local storage for CSV reports |
+
 ```bash
 git clone https://github.com/Alemoretti/brevly.git
 cd brevly
