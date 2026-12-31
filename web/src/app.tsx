@@ -1,11 +1,12 @@
-import logo from './assets/logo.svg'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Home } from './pages/home.tsx'
+
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1 } } })
 
 export function App() {
   return (
-    <main className="flex justify-center px-3 py-8">
-      <h1>
-        <img src={logo} alt="brev.ly" />
-      </h1>
-    </main>
+    <QueryClientProvider client={queryClient}>
+      <Home />
+    </QueryClientProvider>
   )
 }

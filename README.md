@@ -73,7 +73,7 @@ npm install
 npm run dev
 ```
 
-It runs at http://localhost:5173.
+It runs at http://localhost:5173 and needs the server running.
 
 ### Tests
 
@@ -83,6 +83,8 @@ The tests use a separate `brevly_test` database, created automatically. With Pos
 cd server
 npm test
 ```
+
+The web application tests run on their own, with `npm test` inside `web`.
 
 ## CSV reports
 
@@ -105,4 +107,4 @@ npm test
 
 ## Status
 
-Work in progress: the web application has its theme and base components, and the pages are next.
+Work in progress: the redirect and not found pages are next.
