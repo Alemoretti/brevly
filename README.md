@@ -107,4 +107,4 @@ The web application tests run on their own, with `npm test` inside `web`.
 
 ## Status
 
-Work in progress: the redirect and not found pages are next.
+Work in progress: the web application will be added to Docker Compose next.

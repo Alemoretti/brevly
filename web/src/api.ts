@@ -46,3 +46,14 @@ export async function exportLinks(): Promise<{ url: string }> {
   const response = await request('/links/exports', { method: 'POST' })
   return response.json()
 }
+
+/** Counts the access and returns the URL to open. */
+export async function visitLink(shortUrl: string): Promise<{ originalUrl: string }> {
+  const path = `/links/${encodeURIComponent(shortUrl)}`
+  const link = await (await request(path)).json()
+
+  // A counting failure must not stop the visitor from reaching the link.
+  await request(`${path}/access`, { method: 'PATCH' }).catch(console.error)
+
+  return link
+}
